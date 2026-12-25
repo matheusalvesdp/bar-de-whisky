@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seu bar de whisky</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, warm and encouraging: a friend's home bar card
+   IDEA a bar's recipe book with a "ladder" of glasses from light to neat
+   PICTURE five drawn glasses on a bottle-green band, pale gold to deep amber; each one filters the recipes
+   COLOUR white ground, bottle green band, amber working colour, lime accent for "provei"
+   TYPE Young Serif display + Figtree text
+   LAYOUT title over full-width green band with the glass ladder; then taste bridges, filters and recipe grid; whisky profiles and tips last. Phone: glasses stay in one row of five */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121814);--ink:light-dark(#1f1a14,#f1ece3);--mute:light-dark(#62584c,#b9b0a2);--line:light-dark(#e7e0d5,#2c352f);--card:light-dark(#ffffff,#18201b);--tint:light-dark(#fbf4e8,#1f2a23);--green:#163a2b;--green2:#1f4d39;--amber:light-dark(#b5651a,#e59a45);--lime:#8cc63f;--on:#f5efe4}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;letter-spacing:-.02em;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5vw,50px)}
+h2{font-size:clamp(26px,3.4vw,34px)}
+h3{font-size:21px}
+p{margin:0}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header.band{padding-bottom:24px}
+.head{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px 48px;align-items:end}
+.lede{font-size:17px;color:var(--mute);max-width:60ch}
+.bottles{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.bottles span{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;white-space:nowrap}
+.green{background:var(--green);color:var(--on)}
+.ladder{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(6px,2vw,24px);align-items:end}
+.step{all:unset;cursor:pointer;display:grid;justify-items:center;gap:6px;padding:12px 4px 14px;border-radius:14px;text-align:center;transition:background .2s}
+.step:hover{background:var(--green2)}
+.step:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.step[aria-pressed=true]{background:var(--green2);box-shadow:inset 0 0 0 2px var(--lime)}
+.step svg{width:100%;max-width:120px;height:auto;overflow:visible}
+.step b{font-family:"Young Serif",Georgia,serif;font-weight:400;font-size:clamp(15px,2vw,20px);line-height:1.1}
+.step small{font-size:13px;opacity:.8}
+.floor{height:2px;background:linear-gradient(90deg,#f3dd8c,#8a3d0f);border-radius:2px;margin:4px 0 14px}
+.axis{display:flex;justify-content:space-between;font-size:14px;opacity:.85;gap:12px}
+.bridge{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 40px;margin-top:22px}
+.bridge div{display:grid;gap:6px;align-content:start}
+.bridge h3{font-size:19px}
+.bridge p{color:var(--mute);font-size:15px}
+.link{all:unset;cursor:pointer;color:var(--amber);font-weight:700;font-size:15px;justify-self:start;padding:6px 0;min-height:32px}
+.link:hover{text-decoration:underline}
+.link:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.bar{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;margin:18px 0 22px;padding:14px 0;border-block:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:3}
+.grp{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.grp>span{font-size:14px;color:var(--mute);margin-right:4px}
+.chip{font:500 15px Figtree,sans-serif;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;padding:0 14px;min-height:40px;cursor:pointer;white-space:nowrap}
+.chip:hover{border-color:var(--amber)}
+.chip:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.chip[aria-pressed=true]{background:var(--amber);border-color:var(--amber);color:#fff}
+.count{margin-left:auto;font-size:14px;color:var(--mute);white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;display:grid;gap:14px;align-content:start}
+.card.done{border-color:var(--lime)}
+.top{display:grid;grid-template-columns:62px minmax(0,1fr);gap:14px;align-items:center}
+.top svg{width:62px;height:86px;overflow:visible}
+.who{font-size:14px;color:var(--mute)}
+.meter{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute);margin-top:4px}
+.meter i{display:inline-flex;gap:3px}
+.meter i u{width:14px;height:6px;border-radius:3px;background:var(--line)}
+.meter i u.on{background:var(--amber)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:13px;background:var(--tint);border-radius:6px;padding:2px 8px}
+.card h4{margin:0 0 4px;font-size:14px;font-weight:700}
+.card ul,.card ol{margin:0;padding-left:20px;font-size:15px}
+.card li{margin:2px 0}
+.tip{background:var(--tint);border-radius:10px;padding:10px 12px;font-size:14px}
+.tip strong{color:var(--amber)}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--mute)}
+.tried{font:500 15px Figtree,sans-serif;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.tried:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.done .tried{background:var(--lime);border-color:var(--lime);color:#13230a}
+.empty{padding:40px 0;color:var(--mute)}
+.empty button{margin-top:10px}
+.whis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:24px}
+.whis article{display:grid;gap:10px;align-content:start;border-top:3px solid var(--c);padding-top:14px}
+.whis dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:0;font-size:15px}
+.whis dt{color:var(--mute)}
+.whis dd{margin:0}
+.body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 56px;margin-top:24px}
+.body ol{margin:0;padding-left:22px;display:grid;gap:10px}
+.body li b{display:block}
+.conv{width:100%;border-collapse:collapse;font-size:15px}
+.conv td{padding:8px 0;border-bottom:1px solid var(--line)}
+.conv td:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+footer{font-size:14px}
+@media(max-width:1100px){.whis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.head,.bridge,.whis,.body{grid-template-columns:minmax(0,1fr)}.bottles{justify-content:flex-start}}
+@media(max-width:600px){.bar{position:static}.count{margin-left:0}.step small{display:none}.axis{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap head">
+  <div>
+    <h1>Seu bar de whisky, do mais suave ao puro</h1>
+    <p class="lede" style="margin-top:12px">Treze drinks feitos só com o que você comprou. Comece pelos refrescantes, que lembram rosé e caipirinha, e suba um degrau quando o anterior ficar fácil.</p>
+  </div>
+  <div class="bottles" aria-label="Seus whiskies"><span>Jameson Irish Whiskey</span><span>Ballantine's 10 anos</span><span>Old Parr 12 anos</span><span>Jack Daniel's Single Barrel Select</span></div>
+</div></header>
+
+<section class="band green" aria-label="Escada do paladar">
+  <div class="wrap">
+    <div class="ladder" id="ladder"></div>
+    <div class="floor"></div>
+    <div class="axis"><span>Mais mistura, mais gelo, mais doce</span><span>Mais whisky, menos doce</span></div>
+  </div>
+</section>
+
+<section class="band" style="padding-bottom:0">
+  <div class="wrap">
+    <h2>Do que você já gosta para o whisky</h2>
+    <div class="bridge">
+      <div><h3>Vinho rosé</h3><p>Leve, gelado e frutado. Procure maçã, água de coco e bolhas, com pouco whisky e muito gelo.</p><button class="link" data-lk="rose">Ver drinks que lembram rosé</button></div>
+      <div><h3>Tinto suave</h3><p>Doce, macio, com fruta madura. O mel e o suco de maçã fazem essa ponte; o Old Parr tem notas de frutas secas que combinam.</p><button class="link" data-lk="suave">Ver drinks que lembram tinto suave</button></div>
+      <div><h3>Caipirinha</h3><p>Limão macerado com açúcar já é sua zona de conforto. Troque a cachaça por whisky e o resto do ritual continua igual.</p><button class="link" data-lk="caipi">Ver drinks que lembram caipirinha</button></div>
+    </div>
+
+    <div class="bar" id="bar">
+      <div class="grp" id="fw"><span>Whisky</span></div>
+      <div class="grp" id="fl"><span>Lembra</span></div>
+      <span class="count" id="count"></span>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Conheça suas quatro garrafas</h2>
+    <div class="whis" id="whis"></div>
+  </div>
+</section>
+
+<section class="band" style="background:var(--tint)">
+  <div class="wrap">
+    <h2>Como acostumar o paladar sem sofrer</h2>
+    <div class="body">
+      <ol>
+        <li><b>Semanas 1 e 2: degraus 1 e 2</b>Drinks longos, proporção de 1 parte de whisky para 3 ou 4 de mistura. Repita o favorito até achar que o whisky está "fraco".</li>
+        <li><b>Semanas 3 e 4: degrau 3</b>Caipirinha de whisky, sour de mel e o highball só com água com gás. Agora o sabor do whisky aparece, mas ainda gelado e diluído.</li>
+        <li><b>Depois: degraus 4 e 5</b>Old Fashioned de mel e, por fim, Old Parr com uma pedra de gelo. Deixe o Jack puro por último: com 47%, é o mais forte. Beba devagar: o gelo derretendo faz parte do drink.</li>
+        <li><b>Gole pequeno, segure e respire</b>Deixe o gole 2 a 3 segundos na boca antes de engolir e solte o ar pela boca em seguida. A ardência cai muito.</li>
+        <li><b>Gelo de sobra</b>Copo cheio de gelo gela rápido e dilui devagar. Pouco gelo derrete logo e deixa o drink aguado e morno.</li>
+      </ol>
+      <div>
+        <h3 style="margin-bottom:8px">Sem dosador em casa</h3>
+        <table class="conv">
+          <tr><td>1 colher de sopa</td><td>15 ml</td></tr>
+          <tr><td>1 colher de chá</td><td>5 ml</td></tr>
+          <tr><td>1 dose (3 colheres de sopa)</td><td>45 ml</td></tr>
+          <tr><td>Copo americano até o friso</td><td>150 ml</td></tr>
+          <tr><td>Suco de 1 limão taiti</td><td>≈ 30 ml</td></tr>
+        </table>
+        <p style="margin-top:14px;font-size:15px;color:var(--mute)"><b style="color:var(--ink)">Xarope de mel:</b> misture 1 colher de mel com 1 colher de água morna. Mel puro endurece no gelo e não se mistura.</p>
+        <p style="margin-top:10px;font-size:15px;color:var(--mute)">Jameson, Ballantine's e Old Parr têm 40% de álcool; o Jack Single Barrel tem 47%, então use cerca de 10 ml a menos nas receitas. Uma dose por drink é o bastante, e beber água entre um e outro ajuda. Se for beber, não dirija.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+{
+const LV=[null,{n:'Refrescante',c:'#f1db8a'},{n:'Leve',c:'#e8b955'},{n:'Equilibrado',c:'#d9902d'},{n:'Encorpado',c:'#b5621c'},{n:'Puro',c:'#8a3d10'}];
+const W={jameson:"Jameson",ballantines:"Ballantine's 10",oldparr:"Old Parr 12",jack:"Jack Daniel's SB"};
+const LK={rose:'Lembra rosé',suave:'Lembra tinto suave',caipi:'Lembra caipirinha'};
+const D=[
+{id:'maca',n:'Highball de maçã',lv:1,w:['jameson','ballantines'],lk:['rose'],c:'#ecc76a',g:'long',gar:'maca',gas:1,
+ i:['40 ml de Jameson','120 ml de suco de maçã Del Valle bem gelado','30 ml de água com gás','¼ de limão','Fatias finas de maçã','Gelo até a boca do copo'],
+ p:['Encha um copo alto de gelo.','Coloque o whisky e o suco de maçã e mexa por 10 segundos.','Complete com a água com gás e esprema o limão por cima.','Enfie as fatias de maçã entre o gelo.'],
+ t:'O suco de maçã puxa a baunilha e a fruta do Jameson. É o drink mais parecido com um rosé gelado: comece por ele.'},
+{id:'ponche',n:'Ponche de whisky na jarra',lv:1,w:['oldparr','ballantines'],lk:['suave','rose'],c:'#e2a94e',g:'long',gar:'maca',gas:1,serve:'4 copos',
+ i:['160 ml de Old Parr 12','500 ml de suco de maçã','300 ml de água com gás','1 maçã em cubos','1 limão em rodelas finas','2 colheres de sopa de mel','Gelo'],
+ p:['Na jarra, dissolva o mel em um pouco do suco.','Junte o resto do suco, o whisky, a maçã e o limão.','Deixe 30 minutos na geladeira para a fruta pegar sabor.','Na hora de servir, acrescente o gelo e a água com gás.'],
+ t:'Funciona como uma sangria: frutado e docinho, bom para dividir. A maçã do fundo da jarra é a melhor parte.'},
+{id:'coco',n:'Old Parr com água de coco',lv:1,w:['oldparr'],lk:['rose'],c:'#eadcb4',g:'long',gar:'limao',gas:0,
+ i:['50 ml de Old Parr 12','150 ml de água de coco gelada','Algumas gotas de limão','Gelo'],
+ p:['Encha o copo de gelo.','Coloque o whisky e depois a água de coco.','Mexa e finalize com gotas de limão.'],
+ t:'Combinação clássica no Nordeste e na Colômbia. A água de coco amacia o álcool e destaca o mel do Old Parr. Sem açúcar.'},
+{id:'sprite',n:'Whisky com Sprite e limão',lv:2,w:['jameson'],lk:['caipi','rose'],c:'#efd88f',g:'long',gar:'limao',gas:1,
+ i:['45 ml de Jameson','150 ml de Sprite Zero gelada','½ limão','Gelo'],
+ p:['Corte o limão em gomos, esprema dois no copo e deixe-os dentro.','Encha de gelo e coloque o whisky.','Complete com a Sprite devagar, pela parede do copo.'],
+ t:'Versão caseira do Jameson com ginger ale, mais cítrica. Sem açúcar e bem leve.'},
+{id:'lynchburg',n:'Limonada de Lynchburg caseira',lv:2,w:['jack'],lk:['caipi','rose'],c:'#ead27e',g:'long',gar:'limao',gas:1,
+ i:['35 ml de Jack Daniel\'s Single Barrel','30 ml de suco de limão (1 limão)','1 colher de sopa de açúcar ou mel','150 ml de Sprite Zero gelada','Rodelas de limão','Gelo'],
+ p:['No copo alto, dissolva o açúcar no suco de limão.','Encha de gelo e coloque o whisky.','Complete com a Sprite, mexa uma vez e enfie as rodelas de limão entre o gelo.'],
+ t:'Versão sem licor de laranja do drink famoso da cidade da destilaria do Jack. A dose é menor porque o Single Barrel tem 47%.'},
+{id:'coca',n:'Whisky com Coca e limão',lv:2,w:['ballantines','jack','jameson'],lk:['suave'],c:'#3a1c0e',g:'long',gar:'limao',gas:1,
+ i:['50 ml de Ballantine\'s 10','150 ml de Coca-Cola tradicional ou Zero','2 gomos de limão','Gelo'],
+ p:['Esprema os gomos de limão no copo e deixe-os dentro.','Encha de gelo e coloque o whisky.','Complete com a Coca devagar para não perder o gás e mexa uma vez.'],
+ t:'Comece com a Coca tradicional, que esconde mais o álcool. Com a Zero fica menos doce e o whisky aparece mais. Com o Jack vira o clássico Jack & Coke: use só 40 ml, porque ele é mais forte.'},
+{id:'caipimaca',n:'Caipi de maçã e mel',lv:2,w:['ballantines','jameson'],lk:['caipi','suave'],c:'#e4b85c',g:'baixo',gar:'maca',gas:1,
+ i:['40 ml de Ballantine\'s 10','½ maçã em cubos pequenos','½ limão em gomos, sem o miolo branco','1 colher de sopa de mel','50 ml de água com gás','Gelo'],
+ p:['No copo baixo, macere a maçã, o limão e o mel até soltar o suco.','Encha de gelo e coloque o whisky.','Mexa bem e complete com a água com gás.'],
+ t:'O mel e a maçã deixam tudo mais redondo que uma caipirinha comum. A água com gás no final deixa mais leve.'},
+{id:'energia',n:'Whisky com energético',lv:2,w:['ballantines'],lk:[],c:'#e6cf55',g:'long',gar:'limao',gas:1,
+ i:['40 ml de Ballantine\'s 10','150 ml de energético gelado','1 rodela de limão','Gelo'],
+ p:['Encha o copo de gelo.','Coloque o whisky e complete com o energético.','Mexa uma vez e finalize com o limão.'],
+ t:'Clássico de festa. A cafeína disfarça o efeito do álcool, então limite a um ou dois e beba água junto.'},
+{id:'caipi',n:'Caipirinha de whisky',lv:3,w:['jameson','ballantines'],lk:['caipi'],c:'#dcc271',g:'baixo',gar:'limao',gas:0,
+ i:['50 ml de Jameson','1 limão','2 colheres de chá de açúcar (ou 1 de mel)','Gelo'],
+ p:['Corte o limão em gomos e tire o miolo branco, que amarga.','Macere com o açúcar no copo baixo, sem esmagar a casca demais.','Encha de gelo, coloque o whisky e mexa bem de baixo para cima.'],
+ t:'Achou forte? Complete com 50 ml de água com gás e ela volta para o degrau 2.'},
+{id:'sour',n:'Sour de mel',lv:3,w:['jameson','oldparr','jack'],lk:['caipi'],c:'#e7c262',g:'baixo',gar:'limao',gas:0,
+ i:['50 ml de Jameson ou Old Parr','25 ml de suco de limão','20 ml de xarope de mel (mel + água morna)','Gelo'],
+ p:['Prepare o xarope: 1 colher de mel com 1 colher de água morna.','Num pote com tampa, coloque whisky, limão, xarope e bastante gelo.','Feche e agite com força por 15 segundos.','Coe para um copo baixo com gelo novo.'],
+ t:'Doce e azedo como uma caipirinha, mas com o whisky no centro. Com Old Parr fica mais encorpado.'},
+{id:'highball',n:'Highball clássico',lv:3,w:['ballantines','jameson','oldparr','jack'],lk:[],c:'#e0b45a',g:'long',gar:'casca',gas:1,
+ i:['45 ml de whisky','135 ml de água com gás bem gelada','1 tira de casca de limão','Copo cheio de gelo'],
+ p:['Encha o copo de gelo e mexa para gelar o vidro.','Coloque o whisky e mexa de novo.','Complete com a água com gás devagar.','Torça a casca de limão por cima e coloque-a no copo.'],
+ t:'Sem açúcar nenhum: aqui você começa a sentir o whisky de verdade. Faça com cada garrafa e compare; com o Jack, use 40 ml e 150 ml de água com gás.'},
+{id:'fashioned',n:'Old Fashioned de mel',lv:4,w:['oldparr','jack','ballantines'],lk:['suave'],c:'#b8661f',g:'baixo',gar:'casca',gas:0,
+ i:['50 ml de Old Parr 12','1 colher de chá de mel','1 colher de chá de água com gás','1 tira de casca de limão','1 fatia fina de maçã','1 pedra grande de gelo (ou 3 cubos)'],
+ p:['No copo baixo, dissolva o mel na água com gás.','Coloque o whisky e o gelo e mexa por 30 segundos.','Torça a casca de limão sobre o copo e junte a maçã.'],
+ t:'Pouco doce, encorpado, com o mel e as frutas secas do Old Parr em primeiro plano. Com o Jack fica mais caramelado e amadeirado, perto de um Old Fashioned americano. Beba devagar.'},
+{id:'rocks',n:'Old Parr com gelo',lv:5,w:['oldparr','jameson'],lk:[],c:'#93460f',g:'baixo',gar:'',gas:0,
+ i:['40 ml de Old Parr 12','1 pedra grande de gelo','Algumas gotas de água'],
+ p:['Sirva o whisky sobre o gelo e espere 1 minuto.','Cheire com a boca entreaberta, sem enfiar o nariz no copo.','Prove um gole pequeno e segure na boca alguns segundos.','Pingue gotas de água e prove de novo: o aroma abre.'],
+ t:'O último degrau. Se ainda arder, volte ao Old Fashioned por mais algumas semanas. O Jameson puro é o mais macio para começar.'}
+];
+const S={lv:0,w:'',lk:''};
+let tried={};try{tried=JSON.parse(localStorage.getItem('bar-whisky-provei')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('bar-whisky-provei',JSON.stringify(tried))}catch(e){}};
+let gid=0;
+function glass(c,g,gar,gas,big){
+  const k='g'+(gid++),L=g==='long';
+  const o=L?'M28 18 L72 18 L68 132 L32 132 Z':'M18 62 L82 62 L78 132 L22 132 Z';
+  const top=L?40:84;
+  const ice=L?'<rect x="34" y="46" width="18" height="16" rx="3" transform="rotate(-12 43 54)"/><rect x="48" y="62" width="17" height="15" rx="3" transform="rotate(9 56 70)"/><rect x="36" y="82" width="17" height="15" rx="3" transform="rotate(-5 44 90)"/>':'<rect x="34" y="78" width="30" height="28" rx="5" transform="rotate(-6 49 92)"/>';
+  let bub='';if(gas){let s=7+c.length;for(let n=0;n<(L?9:5);n++){s=s*16807%2147483647;const x=(L?36:28)+s%(L?28:42);s=s*16807%2147483647;const y=top+8+s%(L?84:38);bub+=`<circle cx="${x}" cy="${y}" r="${1+s%3*.6}"/>`}}
+  const gx=L?66:76,gy=L?18:62;
+  const gn=gar==='limao'?`<g transform="translate(${gx} ${gy})"><circle r="11" fill="#b7d84b" stroke="#5f8c1c" stroke-width="2.5"/><path d="M0-8V8M-8 0H8M-5.6-5.6 5.6 5.6M-5.6 5.6 5.6-5.6" stroke="#eef6c9" stroke-width="1.4"/></g>`:
+    gar==='maca'?`<g transform="translate(${gx} ${gy}) rotate(20)"><path d="M-12 0 A12 12 0 0 1 12 0 Z" fill="#fbf1d0" stroke="#c22f2f" stroke-width="3"/><circle cx="-3" cy="-4" r="1.3" fill="#5a3412"/><circle cx="3" cy="-4" r="1.3" fill="#5a3412"/></g>`:
+    gar==='casca'?`<path d="M${gx-4} ${gy+2} q8 -14 16 -4 q6 8 -2 14" fill="none" stroke="#e7b51f" stroke-width="4" stroke-linecap="round"/>`:'';
+  return `<svg viewBox="0 0 100 150" role="img" aria-hidden="true"><defs><clipPath id="${k}"><path d="${o}"/></clipPath><linearGradient id="${k}l" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c}" stop-opacity=".78"/><stop offset="1" stop-color="${c}"/></linearGradient></defs>
+  <ellipse cx="50" cy="136" rx="${L?26:36}" ry="5" fill="#000" opacity=".18"/>
+  <g clip-path="url(#${k})"><rect x="0" y="${top}" width="100" height="120" fill="url(#${k}l)"/><rect x="0" y="${top}" width="100" height="3" fill="#fff" opacity=".35"/><g fill="#fff" fill-opacity=".38" stroke="#fff" stroke-opacity=".7" stroke-width="1.2">${ice}</g><g fill="#fff" opacity=".7">${bub}</g><rect x="${L?31:22}" y="0" width="5" height="150" fill="#fff" opacity=".28"/></g>
+  <path d="${o}" fill="none" stroke="${big?'#f5efe4':'currentColor'}" stroke-opacity="${big?.75:.5}" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="${L?'M32 132 L68 132 L67.6 126 L32.4 126 Z':'M22 132 L78 132 L77.6 124 L22.4 124 Z'}" fill="${big?'#f5efe4':'currentColor'}" opacity=".22"/>${gn}</svg>`;
+}
+const $=s=>document.querySelector(s);
+const ladder=$('#ladder'),grid=$('#grid'),count=$('#count');
+function drawLadder(){
+  ladder.innerHTML=[1,2,3,4,5].map(l=>{const n=D.filter(d=>d.lv===l),t=n.filter(d=>tried[d.id]).length;
+    return `<button class="step" data-lv="${l}" aria-pressed="${S.lv===l}">${glass(LV[l].c,l<4?'long':'baixo',l===1?'maca':l<4?'limao':'casca',l<3,1)}<b>${l}. ${LV[l].n}</b><small>${n.length} drinks · ${t} provado${t===1?'':'s'}</small></button>`}).join('');
+}
+function chips(){
+  $('#fw').innerHTML='<span>Whisky</span>'+[['','Todos'],...Object.entries(W)].map(([k,v])=>`<button class="chip" data-w="${k}" aria-pressed="${S.w===k}">${v}</button>`).join('');
+  $('#fl').innerHTML='<span>Lembra</span>'+Object.entries(LK).map(([k,v])=>`<button class="chip" data-lk="${k}" aria-pressed="${S.lk===k}">${v.replace('Lembra ','')}</button>`).join('');
+}
+function card(d){
+  return `<article class="card${tried[d.id]?' done':''}" id="${d.id}">
+  <div class="top">${glass(d.c,d.g,d.gar,d.gas,0)}<div><h3>${d.n}</h3><div class="who">${d.w.map((x,j)=>j?W[x]:'<b>'+W[x]+'</b>').join(' · ')}${d.serve?' · rende '+d.serve:''}</div>
+  <div class="meter"><i>${[1,2,3,4,5].map(n=>`<u class="${n<=d.lv?'on':''}"></u>`).join('')}</i>${d.lv}/5 · ${LV[d.lv].n}</div></div></div>
+  ${d.lk.length?`<div class="tags">${d.lk.map(x=>`<span>${LK[x]}</span>`).join('')}</div>`:''}
+  <div><h4>Ingredientes</h4><ul>${d.i.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+  <div><h4>Modo de preparo</h4><ol>${d.p.map(x=>`<li>${x}</li>`).join('')}</ol></div>
+  <p class="tip"><strong>Dica: </strong>${d.t}</p>
+  <div class="foot"><span>${d.g==='long'?'Copo alto':'Copo baixo'}</span><button class="tried" data-t="${d.id}" aria-pressed="${!!tried[d.id]}">${tried[d.id]?'Provei ✓':'Marcar como provado'}</button></div></article>`;
+}
+function render(){
+  const r=D.filter(d=>(!S.lv||d.lv===S.lv)&&(!S.w||d.w.includes(S.w))&&(!S.lk||d.lk.includes(S.lk)));
+  grid.innerHTML=r.length?r.map(card).join(''):'<div class="empty">Nenhum drink com esses filtros.<br><button class="chip" data-clear="1">Limpar filtros</button></div>';
+  const f=S.lv||S.w||S.lk;
+  count.innerHTML=`${r.length} de ${D.length} drinks`+(f?' · <button class="link" data-clear="1">limpar</button>':'');
+  drawLadder();chips();
+}
+$('#whis').innerHTML=[
+ {n:'Jameson Irish Whiskey',c:'#2f7a4f',o:'Irlanda · blend · 40%',s:'Baunilha, maçã verde, mel leve, quase nada de madeira.',b:'O mais macio dos três, por ser destilado três vezes. Seu melhor whisky para começar.',u:'Highball de maçã, Sprite e limão, sour de mel'},
+ {n:"Ballantine's 10 anos",c:'#b3262d',o:'Escócia · blend · 40%',s:'Mel, baunilha, fruta madura, um pouco de carvalho.',b:'Macio e versátil, feito para misturar. Aguenta bem refrigerante e energético.',u:'Coca e limão, caipi de maçã, energético'},
+ {n:'Old Parr 12 anos',c:'#7a4a1c',o:'Escócia · blend · 40%',s:'Frutas secas, mel, especiarias, um leve defumado.',b:'O mais encorpado e complexo. Brilha com água de coco agora e puro mais tarde.',u:'Água de coco, ponche, Old Fashioned, com gelo'},
+ {n:"Jack Daniel's Single Barrel Select",c:'#a07a3c',o:'EUA (Tennessee) · barril único · 47%',s:'Caramelo, baunilha, carvalho tostado, banana madura, especiarias.',b:'O mais forte e intenso dos quatro. Vem de um único barril, então cada garrafa varia um pouco. Use menos dose e mais gelo.',u:'Coca e limão, limonada de Lynchburg, Old Fashioned de mel'}
+].map(x=>`<article style="--c:${x.c}"><h3>${x.n}</h3><dl><dt>Origem</dt><dd>${x.o}</dd><dt>Sabor</dt><dd>${x.s}</dd><dt>Perfil</dt><dd>${x.b}</dd><dt>Use em</dt><dd>${x.u}</dd></dl></article>`).join('');
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const ds=b.dataset;
+  if(ds.lv){S.lv=S.lv===+ds.lv?0:+ds.lv;render();$('#bar').scrollIntoView({behavior:'smooth',block:'start'})}
+  else if(ds.w!==undefined){S.w=ds.w;render()}
+  else if(ds.lk){S.lk=b.classList.contains('link')?ds.lk:(S.lk===ds.lk?'':ds.lk);render();if(b.classList.contains('link'))$('#bar').scrollIntoView({behavior:'smooth'})}
+  else if(ds.clear){S.lv=0;S.w='';S.lk='';render()}
+  else if(ds.t){tried[ds.t]=!tried[ds.t];if(!tried[ds.t])delete tried[ds.t];save();render()}
+});
+render();
+}
+</script>
+</body>
+</html>
